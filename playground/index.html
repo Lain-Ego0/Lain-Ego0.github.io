@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#edf0f3" />
     <title>LainLab 策略试玩区</title>
-    <script type="module" crossorigin src="./assets/index-xMLzqGnD.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C1vQE3uX.css">
+    <script type="module" crossorigin src="./assets/index-DzPY1AI3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-GFFEffrY.css">
   </head>
   <body>
-    <main id="scene" aria-label="Go2 MuJoCo 策略试玩画面">
+    <main id="scene" aria-label="S-Dog / G1 MuJoCo 策略试玩画面">
       <div id="bootScreen" class="boot-screen" role="status">
         <div class="boot-mark">LAINLAB / PLAYGROUND</div>
         <div class="boot-spinner" aria-hidden="true"></div>
@@ -86,46 +86,16 @@
         <div id="actionValues" class="action-values" aria-label="当前关节动作输出"></div>
       </aside>
 
-      <aside id="terrainPanel" class="terrain-panel" aria-label="地形编辑器" hidden>
+      <aside id="terrainPanel" class="terrain-panel" aria-label="地形选择器" hidden>
         <div class="panel-heading" title="按住标题拖动面板">
-          <div><p class="panel-kicker">PLAYGROUND / TERRAIN</p><strong>地形编辑器</strong></div>
-          <button id="terrainClose" class="icon-button" aria-label="关闭地形编辑器">×</button>
+          <div><p class="panel-kicker">PLAYGROUND / TERRAIN</p><strong>地形选择</strong></div>
+          <button id="terrainClose" class="icon-button" aria-label="关闭地形选择器">×</button>
         </div>
-        <p class="panel-copy">浏览器内编辑；应用时同步更新物理碰撞。可导入 ArenaX 场景 JSON 或基础 box XML。</p>
-        <div class="terrain-form">
-          <label>地表<select id="terrainKind"><option value="flat">平地</option><option value="slope">坡道</option><option value="stairs">阶梯</option><option value="obstacle_mix">随机障碍</option></select></label>
-          <label>随机种子<input id="terrainSeed" type="number" min="0" max="99999" value="7" /></label>
-        </div>
-        <div class="terrain-tools" aria-label="障碍工具">
-          <button data-terrain-tool="platform" class="active">高台</button><button data-terrain-tool="stairs">台阶</button><button data-terrain-tool="ramp">斜坡</button><button data-terrain-tool="stones">梅花桩</button><button data-terrain-tool="wall">矮墙</button>
-        </div>
-        <canvas id="terrainMap" width="520" height="260" aria-label="地形俯视编辑画布；拖动已有障碍可调整位置"></canvas>
-        <p id="terrainHint" class="terrain-hint">点击俯视图空白处放置障碍；直接拖动已有标记调整位置。最后点击“应用到场景”。</p>
-        <div id="terrainElements" class="terrain-elements"></div>
-        <div id="terrainElementEditor" class="terrain-element-editor" hidden>
-          <strong id="elementEditorTitle">选中障碍</strong>
-          <label>位置 X · m<input id="elementX" type="number" min="-10" max="10" step="0.1" /></label>
-          <label>位置 Y · m<input id="elementY" type="number" min="-8" max="8" step="0.1" /></label>
-          <label>朝向 · °<input id="elementYaw" type="number" min="-180" max="180" step="5" /></label>
-          <label data-element-for="platform wall ramp stones">长度 · m<input id="elementLength" type="number" min="0.05" max="10" step="0.01" /></label>
-          <label data-element-for="platform wall ramp stones">宽度 · m<input id="elementWidth" type="number" min="0.05" max="10" step="0.01" /></label>
-          <label data-element-for="platform wall ramp stones">高度 · m<input id="elementHeight" type="number" min="0.04" max="10" step="0.01" /></label>
-          <label data-element-for="stairs">每阶深度 · m<input id="stepDepth" type="number" min="0.05" max="2" step="0.01" /></label>
-          <label data-element-for="stairs">每阶宽度 · m<input id="stepWidth" type="number" min="0.05" max="10" step="0.01" /></label>
-          <label data-element-for="stairs">每阶高度 · m<input id="stepHeight" type="number" min="0.02" max="1" step="0.01" /></label>
-          <label data-element-for="stairs">台阶数量<input id="stepCount" type="number" min="1" max="20" step="1" /></label>
-          <label data-element-for="ramp">斜率 · %<input id="elementSlope" type="number" min="1" max="100" step="0.01" /></label>
-          <label data-element-for="stones">横向数量<input id="stoneColumns" type="number" min="1" max="8" step="1" /></label>
-          <label data-element-for="stones">纵向数量<input id="stoneRows" type="number" min="1" max="8" step="1" /></label>
-          <label data-element-for="stones">横向间距 · m<input id="stoneGapX" type="number" min="0" max="5" step="0.01" /></label>
-          <label data-element-for="stones">纵向间距 · m<input id="stoneGapY" type="number" min="0" max="5" step="0.01" /></label>
-          <label data-element-for="stones">排布<select id="stoneLayout"><option value="aligned">并列</option><option value="staggered">交错</option><option value="diagonal">斜列</option></select></label>
-        </div>
-        <div class="terrain-actions">
-          <button id="terrainClear">清空</button><button id="terrainExport">导出 JSON</button>
-          <label class="file-button">导入<input id="terrainImport" type="file" accept=".json,.xml,application/json,text/xml" /></label>
-          <button id="terrainApply" class="primary">应用到场景</button>
-        </div>
+        <p class="panel-copy">地形与机器人、策略相互独立；切换机器人不会改变当前地形。</p>
+        <label class="terrain-course">地形课程<select id="terrainCourse"></select></label>
+        <p id="terrainDescription" class="terrain-description"></p>
+        <div class="terrain-current"><span>当前场景</span><output id="terrainActive">平地 / 自由遥控</output></div>
+        <button id="terrainApply" class="primary">应用地形</button>
       </aside>
     </main>
   </body>
