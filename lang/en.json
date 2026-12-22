@@ -34,7 +34,7 @@
     },
     "item1": {
       "title": "LocoWiki Robot Locomotion Resource Hub",
-      "desc": "A one-stop robot-locomotion community for ROBOCON preparation, research, and engineering reference. It curates competition rules, university technical talks, paper reading lists, and mainstream open-source projects, and has grown to 120,000+ views and 1,100+ members.",
+      "desc": "A one-stop robot-locomotion community for ROBOCON preparation, research, and engineering reference. It curates competition rules, university technical talks, paper reading lists, and mainstream open-source projects, and has grown to 120,000+ views and 1,900+ members.",
       "tags": ["Wiki", "Knowledge Base", "Robotics", "Open Source"]
     },
     "item2": {
@@ -79,12 +79,12 @@
     },
     "item10": {
       "title": "S-Dog Quadruped Robot",
-      "desc": "Developing a 12-DOF quadruped and contributing to lightweight mechanical design and system integration. The 10.25 kg robot carries up to 5 kg. Reworked proprioceptive observations, action space, and rewards with reference to RoboGauge, and added AMP to learn motion priors from mocap data. Deployed obstacle-crossing, platform-climbing, and self-recovery policies on hardware: 20 cm obstacles and 40 cm platforms. Exhibited at WAIC 2026.",
-      "tags": ["Legged Robot", "Reinforcement Learning", "AMP", "Sim-to-Real", "Mechanical Design"]
+      "desc": "Led the 12-DOF S-Dog project and contributed to mechanical design and integration. The robot weighs about 10.25 kg and carries up to 5 kg. Using SuperMimic and PROOF, I distilled a height-map teacher into a depth-based student with a proprioceptive fallback. The MoE blind locomotion policy was trained with CTS and also handles recovery on a state-machine signal. S-Dog climbed a 20 cm step and cleared a 30 cm wall in hardware tests. Exhibited at WAIC 2026.",
+      "tags": ["Legged Robot", "Reinforcement Learning", "SuperMimic", "PROOF", "Sim-to-Real", "Mechanical Design"]
     },
     "item11": {
       "title": "G-Exo Consumer 4-DOF Active Lower-Limb Exoskeleton",
-      "desc": "Led development of a consumer-grade four-DOF active lower-limb exoskeleton, owning mechanical and electronics design, URDF modeling, and system architecture. Co-developed a MyoSuite + MuJoCo + PPO training pipeline using a TCN to encode IMU and joint time-series features and output assistive torque. Won the alloop track at the inaugural Physical AI Hackathon and HKD 30,000.",
+      "desc": "Led development of a consumer-grade four-DOF active lower-limb exoskeleton, owning mechanical and electronics design, URDF modeling, and system architecture. Co-developed a MyoSuite + MuJoCo + PPO training pipeline where a TCN predicts hip and knee states from IMU and joint data, and the PPO policy uses these predictions and past observations to command assistive torque. Won the Alloop track at the inaugural Physical AI Hackathon and HKD 30,000.",
       "tags": ["Exoskeleton", "PPO", "MyoSuite", "TCN", "URDF"]
     }
   },
@@ -105,15 +105,20 @@
   },
   "timeline": {
     "title": "Timeline",
+    "event15": {
+      "date": "2026.10 - Present",
+      "title": "Zeroth Robotics (Suzhou Lexiang)",
+      "desc": "Motion control engineer and developer community lead. I work on motion retargeting, whole-body tracking and hardware deployment for Roborigo, and maintain the open-source repositories and developer community."
+    },
     "event11": {
-      "date": "2026.03 - Present",
+      "date": "2026.03 - 2026.10",
       "title": "Internship at Qianxing Intelligence",
       "desc": "Working as a motion-control algorithm engineer across multiple humanoid platforms, covering motion retargeting, mjlab-based hierarchical policy training, hardware debugging, and visual self-occlusion preprocessing."
     },
     "event13": {
       "date": "2026.07 - 2026.08",
       "title": "G-Exo and the Physical AI Hackathon",
-      "desc": "Led full-system development of a four-DOF active lower-limb exoskeleton and won the alloop track at the inaugural Physical AI Hackathon."
+      "desc": "Led full-system development of a four-DOF active lower-limb exoskeleton and won the Alloop track at the inaugural Physical AI Hackathon."
     },
     "event14": {
       "date": "2026.06 - Present",
@@ -146,7 +151,7 @@
       "desc": "Led control-system development for a buoyancy-controllable multi-DOF lobster-inspired underwater robot, winning the Grand Prize."
     },
     "event5": {
-      "date": "2024.12",
+      "date": "2024.11",
       "title": "2024 World Marine Equipment Conference",
       "desc": "Represented Fujian University of Technology as an exhibitor, showcasing the bionic lobster robot; covered by media outlets including Xinhua News Agency."
     },

@@ -39,7 +39,8 @@
     HUMANOID_ROBOTICS: 'Humanoid Robotics',
     MOTION_CAPTURE: 'Motion Capture',
     ROBOT_PERCEPTION: 'Robot Perception',
-    AMPLITUDE_MOTION_PRIORS: 'AMP',
+    SUPERMIMIC: 'SuperMimic',
+    PROOF: 'PROOF',
     PPO: 'PPO',
     URDF: 'URDF',
     EXOSKELETON: 'Exoskeleton',
@@ -73,12 +74,13 @@
       tags: [
         PROJECT_TAG_LIBRARY.LEGGED_ROBOT,
         PROJECT_TAG_LIBRARY.REINFORCEMENT_LEARNING,
-        PROJECT_TAG_LIBRARY.AMPLITUDE_MOTION_PRIORS,
+        PROJECT_TAG_LIBRARY.SUPERMIMIC,
+        PROJECT_TAG_LIBRARY.PROOF,
         PROJECT_TAG_LIBRARY.SIM2REAL,
         PROJECT_TAG_LIBRARY.MECHANICAL_DESIGN,
       ],
       links: [
-        { href: 'https://www.bilibili.com/video/BV1T5g66pEdT/', labelKey: 'projects.links.demo', icon: 'fab fa-bilibili' },
+        { href: 'https://github.com/Lain-Ego0/sdog_supermimic/tree/PROOF', labelKey: 'projects.links.code', icon: 'fab fa-github' },
       ],
     },
     {
@@ -265,6 +267,7 @@
   ];
 
   const TIMELINE_EVENTS = [
+    'timeline.event15',
     'timeline.event13',
     'timeline.event14',
     'timeline.event11',

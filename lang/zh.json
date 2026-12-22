@@ -34,7 +34,7 @@
     },
     "item1": {
       "title": "LocoWiki 机器人运控资源仓库",
-      "desc": "专为机器人运控学习打造的一站式资源整合社区，面向 ROBOCON 备赛、科研学习与开发检索场景，汇总赛事规则、高校技术分享、论文学习清单及主流开源项目索引，累计浏览量超 12 万、成员超 1100 人。",
+      "desc": "专为机器人运控学习打造的一站式资源整合社区，面向 ROBOCON 备赛、科研学习与开发检索场景，汇总赛事规则、高校技术分享、论文学习清单及主流开源项目索引，累计浏览量超 12 万、成员超 1900 人。",
       "tags": ["Wiki", "Knowledge Base", "Robotics", "Open Source"]
     },
     "item2": {
@@ -79,12 +79,12 @@
     },
     "item10": {
       "title": "S-Dog 四足机器人",
-      "desc": "研发 12 自由度四足机器人，参与轻量化结构设计与整机集成，整机约 10.25 kg、可负载 5 kg。参考 RoboGauge 重构本体感知观测、动作空间与奖励函数，并引入 AMP 从动作捕捉数据学习运动先验；已实机部署越障、登台与自恢复策略，可跨越 20 cm 障碍、登上 40 cm 高台，并参展 WAIC 2026。",
-      "tags": ["Legged Robot", "Reinforcement Learning", "AMP", "Sim-to-Real", "Mechanical Design"]
+      "desc": "负责 S-Dog 12 自由度四足机器人项目，参与轻量化设计与整机集成。整机约 10.25 kg，可负载 5 kg。基于 SuperMimic 和 PROOF 训练越障策略，以高程图为教师策略的输入，通过蒸馏训练仅需深度图和本体观测的学生策略。视觉异常时切换至本体感知。盲走策略结合 MoE 与 CTS，通过状态机触发自主起身。实机可登上 20 cm 台阶、翻越 30 cm 障碍墙，曾在 WAIC 2026 展出。",
+      "tags": ["Legged Robot", "Reinforcement Learning", "SuperMimic", "PROOF", "Sim-to-Real", "Mechanical Design"]
     },
     "item11": {
       "title": "G-Exo 消费级四自由度主动式下肢外骨骼",
-      "desc": "主导消费级四自由度主动式下肢外骨骼研发，负责机械、电控设计、URDF 建模与整机方案制定；参与构建 MyoSuite + MuJoCo + PPO 训练框架，使用 TCN 编码 IMU 与关节时序特征并输出辅助力矩。获首届 Physical AI 黑客松 alloop 赛道冠军及 3 万港元奖金。",
+      "desc": "主导消费级四自由度主动式下肢外骨骼研发，负责机械、电控设计、URDF 建模与整机方案制定；参与构建 MyoSuite + MuJoCo + PPO 训练框架，由 TCN 根据 IMU 和关节时序数据预测髋、膝关节状态，PPO 策略结合预测值与历史观测输出辅助力矩指令。获首届 Physical AI 黑客松 Alloop 赛道冠军及 3 万港元奖金。",
       "tags": ["Exoskeleton", "PPO", "MyoSuite", "TCN", "URDF"]
     }
   },
@@ -105,15 +105,20 @@
   },
   "timeline": {
     "title": "经历时间轴",
+    "event15": {
+      "date": "2026.10 - 至今",
+      "title": "苏州乐享智能科技有限公司",
+      "desc": "担任运动控制算法工程师兼开发者生态负责人，负责 Roborigo 的动作重定向、全身动作跟踪与实机部署，维护开源仓库和开发者社区。"
+    },
     "event11": {
-      "date": "2026.03 - 至今",
+      "date": "2026.03 - 2026.10",
       "title": "迁星智能实习",
       "desc": "作为运动控制算法工程师参与多款人形机器人研发，推进动作重定向、基于 mjlab 的分层运动策略训练、实机调试及视觉自遮挡预处理。"
     },
     "event13": {
       "date": "2026.07 - 2026.08",
       "title": "G-Exo 外骨骼与 Physical AI 黑客松",
-      "desc": "主导四自由度主动式下肢外骨骼整机研发，获首届 Physical AI 黑客松 alloop 赛道冠军。"
+      "desc": "主导四自由度主动式下肢外骨骼整机研发，获首届 Physical AI 黑客松 Alloop 赛道冠军。"
     },
     "event14": {
       "date": "2026.06 - 至今",
@@ -146,7 +151,7 @@
       "desc": "负责开发浮力可控多自由度龙虾水下机器人的控制系统，获特等奖。"
     },
     "event5": {
-      "date": "2024.12",
+      "date": "2024.11",
       "title": "2024 世界航海装备大会",
       "desc": "代表福建理工大学参展，展示仿生波士顿大龙虾机器人，获新华社等媒体报道。"
     },
