@@ -1,102 +1,158 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#edf0f3" />
-    <title>LainLab 策略试玩区</title>
-    <script type="module" crossorigin src="./assets/index-DzPY1AI3.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-GFFEffrY.css">
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <script>
+      document.documentElement.dataset.theme =
+        localStorage.getItem("theme") || "light";
+    </script>
+    <link rel="stylesheet" href="../assets/css/theme.css" />
+    <title>LainLab</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230078d4' d='M16 1 30 9v14l-14 8L2 23V9z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <main id="scene" aria-label="S-Dog / G1 MuJoCo 策略试玩画面">
-      <div id="bootScreen" class="boot-screen" role="status">
-        <div class="boot-mark">LAINLAB / PLAYGROUND</div>
-        <div class="boot-spinner" aria-hidden="true"></div>
-        <strong>正在准备策略试玩区</strong>
-        <span id="bootStage">初始化场景…</span>
-        <div class="boot-progress" aria-label="加载进度"><i id="bootProgress"></i></div>
-        <output id="bootPercent">0%</output>
+    <main id="scene" aria-label="LainLab">
+      <div id="force" hidden>
+        <svg width="100%" height="100%">
+          <g id="vector" fill="#ff5722" stroke="white" stroke-width="1.5">
+            <path />
+            <circle r="5" />
+          </g>
+        </svg>
+        <output></output>
       </div>
-
-      <header class="top-bar">
-        <a class="brand" href="/" aria-label="LainLab 策略试玩区首页">LAINLAB <span>/</span> PLAYGROUND</a>
-        <div class="policy-context">
-          <strong id="policyName">策略试玩区</strong>
-          <span id="policyMeta">浏览器内 MuJoCo WASM</span>
-        </div>
-        <a class="project-link" href="https://github.com/Lain-Ego0/LainLab" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看 LainLab 仓库">
-          <svg class="github-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.74.08-.74 1.2.08 1.84 1.23 1.84 1.23 1.07 1.83 2.8 1.3 3.48.99.11-.77.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.62-2.81 5.64-5.48 5.94.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z" /></svg>
-          <span>GitHub / LainLab</span>
-        </a>
-        <div class="top-actions">
-          <select id="robotModel" aria-label="选择机器人模型"></select>
-          <select id="policy" aria-label="选择策略"></select>
-          <button id="start" class="primary" disabled>开始</button>
-          <button id="reset" disabled>重置</button>
-          <button id="cmdToggle" disabled>CMD</button>
-          <button id="monitorToggle" disabled>监测</button>
-          <button id="terrainToggle" disabled>地形</button>
-        </div>
-        <output id="command" class="command-output">vx 0.00 · vy 0.00 · ω 0.00</output>
-        <output id="clock" class="clock">0.00 s</output>
-        <span id="engineState" class="pill">正在加载…</span>
-      </header>
-
-
-      <div class="virtual-joystick joystick-left" id="leftJoystick" aria-label="左虚拟摇杆，控制前后左右">
-        <div class="joystick-label"><strong>移动</strong><span>↑ vx · ← vy</span></div>
-        <div class="joystick-base"><i class="joystick-cross horizontal"></i><i class="joystick-cross vertical"></i><div class="joystick-knob"></div></div>
-        <output id="leftJoystickValue">vx 0.00 · vy 0.00</output>
-      </div>
-      <div class="virtual-joystick joystick-right" id="rightJoystick" aria-label="右虚拟摇杆，控制左右转向">
-        <div class="joystick-label"><strong>转向</strong><span>← ω →</span></div>
-        <div class="joystick-base"><i class="joystick-cross horizontal"></i><i class="joystick-cross vertical"></i><div class="joystick-knob"></div></div>
-        <output id="rightJoystickValue">ω 0.00</output>
-      </div>
-
-      <aside id="cmdPanel" class="cmd-panel" aria-label="CMD 控制器" hidden>
-        <div class="panel-heading" title="按住标题拖动面板">
-          <div><p class="panel-kicker">PLAYGROUND / CMD</p><strong>运动指令</strong></div>
-          <button id="cmdClose" class="icon-button" aria-label="关闭 CMD 控制器">×</button>
-        </div>
-        <p class="panel-copy">Q/E 转向、W/S 前后、A/D 横移；此处设置按键和摇杆对应的速度赋值。</p>
-        <div class="controller-status"><span>输入模式</span><output id="controlSource">待命</output></div>
-        <div class="command-settings">
-          <label><span>vx 赋值</span><input id="commandSpeedVx" type="range" min="0" max="1" step="0.05" value="1" /><output id="commandSpeedVxValue">1.00 m/s</output></label>
-          <label><span>vy 赋值</span><input id="commandSpeedVy" type="range" min="0" max="1" step="0.05" value="1" /><output id="commandSpeedVyValue">1.00 m/s</output></label>
-          <label><span>ω 赋值</span><input id="commandSpeedYaw" type="range" min="0" max="1" step="0.05" value="1" /><output id="commandSpeedYawValue">1.00 rad/s</output></label>
-        </div>
-        <div class="command-live" aria-label="当前运动指令">
-          <strong>当前指令</strong>
-          <div><span>vx</span><output id="commandVxValue">0.00 m/s</output></div>
-          <div><span>vy</span><output id="commandVyValue">0.00 m/s</output></div>
-          <div><span>ω</span><output id="commandYawValue">0.00 rad/s</output></div>
-        </div>
-        <button id="commandStop" class="stop-command">归中 / 急停指令</button>
-      </aside>
-
-      <aside id="monitorPanel" class="monitor-panel" aria-label="策略监测" hidden>
-        <div class="panel-heading" title="按住标题拖动面板">
-          <div><p class="panel-kicker">PLAYGROUND / TELEMETRY</p><strong>策略监测</strong></div>
-          <button id="monitorClose" class="icon-button" aria-label="关闭策略监测">×</button>
-        </div>
-        <div class="telemetry-summary"><span>机身 <output id="bodyPosition">x 0.00 · y 0.00 · z 0.00</output></span><span>接触 <output id="contactCount">0</output> · 地形 <output id="terrainContactCount">0</output></span></div>
-        <canvas id="actionChart" width="320" height="132" aria-label="策略动作输出曲线"></canvas>
-        <div id="actionValues" class="action-values" aria-label="当前关节动作输出"></div>
-      </aside>
-
-      <aside id="terrainPanel" class="terrain-panel" aria-label="地形选择器" hidden>
-        <div class="panel-heading" title="按住标题拖动面板">
-          <div><p class="panel-kicker">PLAYGROUND / TERRAIN</p><strong>地形选择</strong></div>
-          <button id="terrainClose" class="icon-button" aria-label="关闭地形选择器">×</button>
-        </div>
-        <p class="panel-copy">地形与机器人、策略相互独立；切换机器人不会改变当前地形。</p>
-        <label class="terrain-course">地形课程<select id="terrainCourse"></select></label>
-        <p id="terrainDescription" class="terrain-description"></p>
-        <div class="terrain-current"><span>当前场景</span><output id="terrainActive">平地 / 自由遥控</output></div>
-        <button id="terrainApply" class="primary">应用地形</button>
-      </aside>
     </main>
+    <header>
+      <a href="../" title="返回作品集"
+        ><svg
+          viewBox="0 0 32 32"
+          width="30"
+          height="30"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+        >
+          <path
+            d="m16 2 13 7.5v13L16 30 3 22.5v-13Z M3 9.5 16 17l13-7.5M16 17v13M10 6l13 7.5"
+          /></svg
+        >LainLab</a
+      >
+      <label class="picker"
+        ><small>策略</small
+        ><select id="policy" aria-label="选择策略">
+          <option value="mixed">PushMimic 混合重置</option>
+          <option value="vision">SuperVisualMimic 视觉越障</option>
+          <option value="php">PHP Parkour 视觉跑酷</option>
+        </select></label
+      >
+      <label class="picker"
+        ><small>场景</small
+        ><select id="course" aria-label="选择场景"></select
+      ></label>
+      <div id="tools">
+        <button id="pause" title="暂停或继续 (空格)">暂停</button>
+        <button id="reset" title="重置并运行 (R)">重置</button>
+        <button
+          id="forceMode"
+          aria-pressed="false"
+          title="开启后拖动场景向骨盆施力，也可按住 Shift 拖动"
+        >
+          施力</button
+        ><button id="monitor" aria-expanded="false">监测</button>
+        <button id="theme" title="切换主题" aria-label="切换主题">◐</button
+        ><button id="home" title="恢复视角" aria-label="恢复视角">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="8" />
+            <circle cx="12" cy="12" r="2" />
+            <path d="M12 0v6m0 12v6M0 12h6m12 0h6" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <section class="hud">
+      <div class="status">
+        <i></i><span id="state">加载中</span><span>G1</span
+        ><output id="clock">0.00 s</output>
+      </div>
+      <h1 id="title">坡面推箱</h1>
+      <p id="summary"></p>
+    </section>
+    <nav id="map" hidden class="panel" aria-label="全障碍地图">
+      <div><strong>选区</strong><span id="route"></span></div>
+      <div id="zones"><i id="marker"></i></div>
+    </nav>
+    <aside id="telemetry" hidden>
+      <div>
+        <strong>实时监测</strong
+        ><button id="close" aria-label="关闭监测">×</button>
+      </div>
+      <p id="coords"></p>
+      <p id="contacts"></p>
+      <small>关节动作输出</small
+      ><canvas id="actions" width="460" height="100"></canvas>
+      <p id="rate"></p>
+    </aside>
+    <figure id="depthPanel" hidden>
+      <canvas id="depth" width="87" height="58"></canvas>
+      <figcaption>深度观测　87 × 58</figcaption>
+    </figure>
+    <footer>
+      <div id="pushInfo" class="panel">
+        <div>
+          <span>沿坡位移</span><strong id="distance">0.00 m</strong
+          ><span>/ 3 m</span>
+        </div>
+        <progress max="3" value="0" id="travel"></progress>
+        <div class="params">
+          <label
+            >箱重
+            <input type="range" id="mass" min="5" max="15" value="15" /><output
+              id="kg"
+              >15 kg</output
+            ></label
+          >
+          <label
+            >坡度
+            <input type="range" id="slope" min="0" max="15" value="15" /><output
+              id="deg"
+              >15°</output
+            ></label
+          >
+        </div>
+      </div>
+      <div id="visionInfo" class="panel" hidden>
+        <button id="auto" aria-pressed="true">自动演示</button>
+        <button id="manual" aria-pressed="false">手动控制</button>
+        <div id="stick" aria-label="方向摇杆"><span></span></div>
+        <button id="speed" aria-pressed="false">步行</button>
+        <output id="cmd"></output>
+      </div>
+      <p class="help" id="help"></p>
+    </footer>
+    <div id="boot" role="status">
+      <section>
+        <small>LainLab</small>
+        <h2 id="stage">读取资源清单</h2>
+        <progress id="loadbar" aria-label="资源下载进度"></progress>
+        <div><span id="amount"></span><output id="percent"></output></div>
+        <button id="retry" hidden>重新加载</button>
+      </section>
+    </div>
+    <script type="module" src="./main.js"></script>
   </body>
 </html>

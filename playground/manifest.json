@@ -1,0 +1,58 @@
+{
+  "mixed.onnx": [
+    269666,
+    "7dd986be6e90"
+  ],
+  "mujoco.js": [
+    68687,
+    "c47f3ccd4168"
+  ],
+  "mujoco.wasm": [
+    2660796,
+    "21c66648fdee"
+  ],
+  "ort.js": [
+    24606,
+    "31a2b683b18b"
+  ],
+  "ort.wasm": [
+    3668761,
+    "ba383c11ac06"
+  ],
+  "push.bin": [
+    2498564,
+    "a18e7664f84d"
+  ],
+  "push.xml": [
+    414530,
+    "f36853e54abc"
+  ],
+  "reference.bin": [
+    14806,
+    "e44065cc209f"
+  ],
+  "three.js": [
+    173812,
+    "c629d4b0ce30"
+  ],
+  "vision.bin": [
+    3527426,
+    "5fdecea46191"
+  ],
+  "vision.json": [
+    2716,
+    "f96d60791724"
+  ],
+  "vision.onnx": [
+    9241526,
+    "99343860278b"
+  ],
+  "vision.xml": [
+    3419,
+    "7c6bf2f20f91"
+  ],
+  "php.onnx": [
+    5812802,
+    "691706dcdb6c"
+  ]
+}

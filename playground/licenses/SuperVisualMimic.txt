@@ -1,0 +1,81 @@
+SuperVisualMimic
+Copyright 2026 The SuperVisualMimic Authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product is a derivative work of SuperMimic
+(https://github.com/HybridRobotics/supermimic), Copyright 2026 The SuperMimic
+Authors, licensed under the Apache License, Version 2.0.
+
+Files that come from SuperMimic and were changed here
+=====================================================
+
+The training engine: the world model, the replay buffer, the state
+representations, the policy and world-model learners and the training loop.
+In this repository these files were renamed from the package `supermimic` to
+`supervisualmimic` and changed to read box terrain, to carry a depth-and-
+direction interface next to the motion interface, and to record and score
+runs:
+
+  src/supervisualmimic/models.py
+  src/supervisualmimic/replay_buffer.py
+  src/supervisualmimic/representations.py
+  src/supervisualmimic/sim_context.py
+  src/supervisualmimic/envs/
+  src/supervisualmimic/learners/learner_utils.py
+  src/supervisualmimic/learners/policy_learner.py
+  src/supervisualmimic/learners/wm_learner.py
+  src/supervisualmimic/runners/exporter.py
+  src/supervisualmimic/runners/reset_sampling.py
+  src/supervisualmimic/runners/run_config.py
+  src/supervisualmimic/runners/runner.py      (was supermimic_runner.py)
+  src/supervisualmimic/scripts/common.py      (was train_utils.py)
+  src/supervisualmimic/scripts/train.py
+  src/supervisualmimic/tasks/__init__.py
+  src/supervisualmimic/tasks/env_cfgs.py
+  src/supervisualmimic/tasks/task_spec.py
+  src/supervisualmimic/utils/
+  and the tests of these modules in tests/
+
+Everything else is new in this repository: src/supervisualmimic/terrain/, the
+other files of src/supervisualmimic/tasks/, scripts/ and runners/, the PPO
+learner, the recipes, the command line and the downloader, baselines/, robot/
+and tools/.
+
+SuperMimic's own acknowledgements apply to the engine: it contains code
+inspired by ControlVAE (BSD-3-Clause), robotic_world_model (Apache-2.0) and
+DreamerV3 (MIT).
+
+Third-party material
+====================
+
+Perceptive Humanoid Parkour (PHP)
+https://github.com/amazon-far/php_parkour
+Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+Licensed under the Apache License, Version 2.0.
+
+  The clips that `svm download` fetches were generated with PHP's motion
+  matcher from its released motion databases, or converted from its released
+  motion bundles. src/supervisualmimic/terrain/depth_noise.py follows the
+  camera model PHP trains its student with. The PHP baselines download PHP's
+  released student and motion bundles from PHP's own release; they are not
+  part of this repository.
+
+parkour_mjlab
+https://github.com/yhx1203/parkour_mjlab
+Copyright 2026 yhx1203. Licensed under the Apache License, Version 2.0.
+
+  baselines/php/setup.sh clones it; it is not part of this repository. The
+  pool of resizable boxes in src/supervisualmimic/terrain/obstacles.py follows
+  its approach.
+
+mjlab and the Unitree G1 model
+https://github.com/mujocolab/mjlab (Apache-2.0)
+
+  The simulator framework and the robot description are installed as a
+  dependency. The Unitree G1 description carries the BSD 3-Clause license,
+  Copyright (c) 2016-2024 HangZhou YuShu TECHNOLOGY CO.,LTD. ("Unitree
+  Robotics").
+
+Other dependencies and external datasets remain under their own licenses.
+This notice does not replace or modify those terms.

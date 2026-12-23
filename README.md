@@ -13,9 +13,9 @@ No backend and no build step are required. Download it, replace the copy and ima
 
 ![Homepage template preview](assets/images/screenshot-home.png)
 
-### Playground
+### LainLab
 
-![Playground policy demo preview](assets/images/screenshot-playground.png)
+![LainLab policy demo preview](assets/images/screenshot-playground.png)
 
 ## Table of Contents
 
@@ -27,7 +27,7 @@ No backend and no build step are required. Download it, replace the copy and ima
 - [Core Features and Files](#core-features-and-files)
 - [Customization Guide](#customization-guide)
 - [Deployment](#deployment)
-- [Playground](#playground)
+- [LainLab](#lainlab)
 - [Checklist](#checklist)
 - [FAQ](#faq)
 
@@ -49,7 +49,7 @@ No backend and no build step are required. Download it, replace the copy and ima
 - **Scroll reveal animation**: uses `IntersectionObserver` for content fade-in and respects the system "reduce motion" preference.
 - **Smooth anchor navigation**: clicking a navigation link scrolls smoothly to the matching section.
 - **Icon support**: Font Awesome is loaded from a CDN for social, project, and tech-stack icons.
-- **Optional Playground**: a prebuilt robot policy demo page is included as a standalone static subpage. It can simply be deleted if not needed.
+- **Optional LainLab**: a prebuilt robot policy demo page is included as a standalone static subpage. It can simply be deleted if not needed.
 
 ## Tech Stack
 
@@ -284,15 +284,17 @@ nginx -s reload
 
 Because the page uses relative asset paths, the template can also be deployed in a subdirectory.
 
-## Playground
+## LainLab
 
 `playground/` is a standalone prebuilt static page that can serve as an "online demo" or "policy playground" entry. Its main capabilities include:
 
-- loading robot models and ONNX policies;
-- running MuJoCo WASM simulation in the browser;
-- sending motion commands through virtual joysticks or the keyboard;
-- viewing telemetry such as joint actions, contact state, and body position;
-- creating, importing, and exporting scenes with the built-in terrain editor.
+- Run locally trained Unitree G1 policies with MuJoCo WASM and ONNX Runtime Web.
+- Run the mixed-reset PushMimic policy across different payloads and inclines.
+- Tour nine SuperVisualMimic zones automatically or steer with the keyboard or joystick. Five standalone scenes are also available.
+- Run [PHP Parkour](playground/?policy=php) on stairs, blocks or flat ground.
+- Start automatically on load and after switching policies or scenes. Pause, reset and inspect joint actions.
+
+[Model provenance and validation](playground/README.md)
 
 Usage:
 
@@ -300,7 +302,7 @@ Usage:
 - Keep the `playground/` link in `CONTACT_LINKS` in `assets/js/main.js`;
 - If the page is not needed, delete the `playground/` directory and remove the corresponding item from `CONTACT_LINKS` and the `contact.playground` copy from both language packs.
 
-> Playground is a prebuilt static artifact. Changing its UI usually requires rebuilding the original source project. Replace the demo links and branding in it with your own project information.
+> LainLab uses editable ES modules. Serve the repository root so the shared theme at `assets/css/theme.css` loads.
 
 ## Checklist
 
@@ -341,13 +343,13 @@ The theme relies on `localStorage`. Check whether local storage is disabled or t
 
 Make sure the images are in `assets/images/`, the path casing matches, and the paths in `main.js` / `index.html` are correct.
 
-### Playground fails to load
+### LainLab fails to load
 
 Check:
 
 - The page is served over HTTP/HTTPS, not `file://`;
-- The `playground/`, `assets/`, `policies/`, and `robot/` directories are complete;
-- The server returns `.wasm`, `.onnx`, and other static files correctly.
+- The full `playground/` directory includes `manifest.json` and `assets/`;
+- The server serves the compressed `.gz.bin` files unchanged.
 
 ### Can I use it commercially?
 

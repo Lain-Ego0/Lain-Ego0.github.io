@@ -13,9 +13,9 @@
 
 ![个人主页模板截图](assets/images/screenshot-home.png)
 
-### Playground
+### LainLab
 
-![Playground 策略试玩页截图](assets/images/screenshot-playground.png)
+![LainLab 策略试玩页截图](assets/images/screenshot-playground.png)
 
 ## 目录
 
@@ -27,7 +27,7 @@
 - [核心功能与实现位置](#核心功能与实现位置)
 - [自定义指南](#自定义指南)
 - [部署上线](#部署上线)
-- [Playground 子页面](#playground-子页面)
+- [LainLab 子页面](#lainlab-子页面)
 - [配置清单](#配置清单)
 - [常见问题](#常见问题)
 
@@ -49,7 +49,7 @@
 - **滚动进入动效**：使用 `IntersectionObserver` 实现内容渐入，并自动尊重系统“减少动态效果”设置。
 - **平滑锚点导航**：点击导航链接平滑滚动到对应板块。
 - **图标支持**：通过 Font Awesome CDN 引入社交、项目和技术栈图标。
-- **可选 Playground**：仓库内附带一个预构建的机器人策略试玩页，可作为独立静态子页面使用；不需要时可直接删除。
+- **可选 LainLab**：仓库内附带一个预构建的机器人策略试玩页，可作为独立静态子页面使用；不需要时可直接删除。
 
 ## 技术栈
 
@@ -284,15 +284,17 @@ nginx -s reload
 
 因为页面内的资源路径使用相对路径，模板也可部署在子目录中。
 
-## Playground 子页面
+## LainLab 子页面
 
 `playground/` 是一个独立的预构建静态页面，可作为“在线演示 / 策略试玩”入口。主要能力包括：
 
-- 加载机器人模型与 ONNX 策略；
-- 在浏览器中运行 MuJoCo WASM 仿真；
-- 通过虚拟摇杆或键盘发送运动指令；
-- 查看关节动作、接触状态与机身位置等遥测信息；
-- 使用内置地形编辑器创建、导入和导出场景。
+- 在浏览器中使用 MuJoCo WASM 和 ONNX Runtime 运行本地训练的 Unitree G1 策略；
+- 体验 PushMimic 混合重置策略，调整箱重和坡度；
+- SuperVisualMimic 支持九区自动巡回、键盘或摇杆手动探索，另有五个独立场景；
+- 体验 [PHP Parkour](playground/?policy=php) 跑台阶、连续障碍和平地；
+- 进入页面或切换策略、场景后自动运行，支持暂停、重置和关节动作监测。
+
+[策略来源、场地参数与验证方法](playground/README.md)
 
 使用方式：
 
@@ -300,7 +302,7 @@ nginx -s reload
 - 保持 `assets/js/main.js` 中 `CONTACT_LINKS` 里的 `playground/` 链接；
 - 如果不需要该页面，删除 `playground/` 目录，并移除 `CONTACT_LINKS` 中对应项及语言包中的 `contact.playground` 文案。
 
-> Playground 是构建后的静态产物，修改其界面通常需要回到对应的源工程重新构建。其中的演示链接与品牌文案请按自己的项目替换。
+> LainLab 使用可直接修改的 ES 模块。请从仓库根目录启动服务器，以便加载共享的 `assets/css/theme.css`。
 
 ## 配置清单
 
@@ -341,13 +343,13 @@ nginx -s reload
 
 确认图片已放入 `assets/images/`，路径大小写一致，且 `main.js` / `index.html` 中的路径正确。
 
-### Playground 加载失败？
+### LainLab 加载失败？
 
 确认：
 
 - 通过 HTTP/HTTPS 访问，而不是 `file://`；
-- `playground/`、`assets/`、`policies/` 与 `robot/` 目录完整；
-- 服务器支持 `.wasm`、`.onnx` 等静态文件的正常返回。
+- `playground/` 目录包含完整的 `manifest.json` 和 `assets/`；
+- 服务器原样返回 `.gz.bin` 文件。
 
 ### 可以用于商业项目吗？
 
