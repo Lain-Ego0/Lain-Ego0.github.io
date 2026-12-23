@@ -1,6 +1,7 @@
 (() => {
   let langData = null;
-  let currentLang = localStorage.getItem('lang') || 'en';
+  let currentLang = localStorage.getItem('lang') === 'zh' ? 'zh' : 'en';
+  let requestId = 0;
 
   function getNestedValue(obj, key) {
     if (!obj) return undefined;
@@ -50,6 +51,7 @@
   }
 
   async function loadLang(lang) {
+    const id = ++requestId;
     const url = `${rootPath}lang/${lang}.json?t=${new Date().getTime()}`;
 
     try {
@@ -57,12 +59,17 @@
       const res = await fetch(url);
       if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
 
-      langData = await res.json();
+      const data = await res.json();
+      if (id !== requestId) return;
+      langData = data;
+      localStorage.setItem('lang', lang);
       console.log(`[i18n] Loaded: ${lang}`);
 
       updatePageLang();
       window.dispatchEvent(new Event('i18nLoaded'));
     } catch (err) {
+      if (id !== requestId) return;
+      if (langData) currentLang = document.documentElement.lang === 'zh-CN' ? 'zh' : 'en';
       console.error('[i18n] Load failed:', err);
       console.warn(`无法加载语言文件: ${url}。请确认文件位于正确的 lang 目录下。`);
     }
@@ -73,7 +80,6 @@
     changeLang: (lang) => {
       if (currentLang === lang) return;
       currentLang = lang;
-      localStorage.setItem('lang', lang);
       loadLang(lang);
     },
     currentLang: () => currentLang,

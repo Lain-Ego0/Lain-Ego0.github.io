@@ -46,14 +46,20 @@
     EXOSKELETON: 'Exoskeleton',
     MYOSUITE: 'MyoSuite',
     TCN: 'TCN',
-    PYTHON: 'Python',
-    PYQT: 'PyQt',
-    ONNX: 'ONNX',
-    MUJOCO: 'MuJoCo',
-    TERRAIN_GENERATION: 'Terrain Generation',
   };
 
   const PROJECTS = [
+    {
+      img: 'assets/images/roborigo-stage.webp',
+      photos: ['stage', 'red', 'white'],
+      titleKey: 'projects.roborigo.title',
+      descKey: 'projects.roborigo.desc',
+      tags: [PROJECT_TAG_LIBRARY.HUMANOID_ROBOTICS, PROJECT_TAG_LIBRARY.SUPERMIMIC, 'JAX', 'PyTorch', 'WebAssembly'],
+      links: [
+        { href: 'https://github.com/ZerothRobot/roborigo', label: 'Roborigo', icon: 'fab fa-github' },
+        { href: 'https://github.com/ZerothRobot/zerothrobot-simulator', labelKey: 'projects.links.simulator', icon: 'fab fa-github' },
+      ],
+    },
     {
       img: 'assets/images/qxzn-cover.png',
       titleKey: 'projects.item0.title',
@@ -127,6 +133,7 @@
         PROJECT_TAG_LIBRARY.DEPLOYMENT,
       ],
       links: [
+        { href: 'https://github.com/Lain-Ego0/HighTorque-MiniDog', label: 'MiniDog', icon: 'fab fa-github' },
         { href: 'https://github.com/Lain-Ego0/HTDW4438-OpenDog', label: 'OpenDog', icon: 'fab fa-github' },
         { href: 'https://github.com/Lain-Ego0/HTDW4438-AMP', label: 'AMP', icon: 'fab fa-github' },
         { href: 'https://github.com/Lain-Ego0/HTDW4438_HIMloco', label: 'HIMloco', icon: 'fab fa-github' },
@@ -198,21 +205,6 @@
       ],
     },
     {
-      img: 'assets/images/arenax-cover.png',
-      titleKey: 'projects.item9.title',
-      descKey: 'projects.item9.desc',
-      tags: [
-        PROJECT_TAG_LIBRARY.PYTHON,
-        PROJECT_TAG_LIBRARY.MUJOCO,
-        PROJECT_TAG_LIBRARY.PYQT,
-        PROJECT_TAG_LIBRARY.ONNX,
-        PROJECT_TAG_LIBRARY.TERRAIN_GENERATION,
-      ],
-      links: [
-        { href: 'https://github.com/Lain-Ego0/ArenaX', labelKey: 'projects.links.code', icon: 'fab fa-github' },
-      ],
-    },
-    {
       titleKey: 'projects.item6.title',
       descKey: 'projects.item6.desc',
       tags: [
@@ -244,6 +236,13 @@
 
   const DOCUMENTS = [
     {
+      titleKey: 'documents.item3.title',
+      descKey: 'documents.item3.desc',
+      links: [
+        { href: 'https://www.zhihu.com/question/587112018/answer/2116643393745044141', labelKey: 'projects.links.zhihu', icon: 'fab fa-zhihu' },
+      ],
+    },
+    {
       titleKey: 'documents.item0.title',
       descKey: 'documents.item0.desc',
       links: [
@@ -267,11 +266,13 @@
   ];
 
   const TIMELINE_EVENTS = [
+    'timeline.ddc',
     'timeline.event15',
     'timeline.event13',
     'timeline.event14',
     'timeline.event11',
     'timeline.event10',
+    'timeline.community',
     'timeline.event12',
     'timeline.event9',
     'timeline.event8',
@@ -284,52 +285,14 @@
   ];
 
   const TECH_STACK = [
-    {
-      category: 'skills.hardware',
-      items: [
-        { name: 'Fusion 360', icon: 'fas fa-cube' },
-        { name: 'SolidWorks', icon: 'fas fa-drafting-compass' },
-        { name: 'LCEDA', icon: 'fas fa-pencil-ruler' },
-        { name: 'KiCad', icon: 'fas fa-layer-group' },
-      ],
-    },
-    {
-      category: 'skills.embedded',
-      items: [
-        { name: 'MCU', icon: 'fas fa-microchip' },
-        { name: 'SBC', icon: 'fas fa-server' },
-        { name: 'RTOS', icon: 'fas fa-cogs' },
-        { name: 'C/C++', icon: 'fas fa-code' },
-        { name: 'Rust', icon: 'fab fa-rust' },
-      ],
-    },
-    {
-      category: 'skills.robotics',
-      items: [
-        { name: 'URDF', icon: 'fas fa-sitemap' },
-        { name: 'ROS 1 / ROS 2', icon: 'fas fa-robot' },
-        { name: 'System Identification', icon: 'fas fa-wave-square' },
-        { name: 'Actuator Modeling', icon: 'fas fa-sliders' },
-      ],
-    },
-    {
-      category: 'skills.simulation',
-      items: [
-        { name: 'PPO / CTS', icon: 'fas fa-brain' },
-        { name: 'MuJoCo', icon: 'fas fa-cube' },
-        { name: 'Isaac Gym', icon: 'fas fa-dumbbell' },
-        { name: 'Isaac Sim', icon: 'fas fa-vr-cardboard' },
-      ],
-    },
-    {
-      category: 'skills.software',
-      items: [
-        { name: 'Linux', icon: 'fab fa-linux' },
-        { name: 'Git', icon: 'fab fa-git-alt' },
-        { name: 'CMake', icon: 'fas fa-gears' },
-        { name: 'Docker', icon: 'fab fa-docker' },
-      ],
-    },
+    { category: 'mechanical', icon: 'fa-drafting-compass', tools: ['Fusion 360', 'SolidWorks'] },
+    { category: 'hardware', icon: 'fa-layer-group', tools: ['LCEDA', 'KiCad'] },
+    { category: 'embedded', icon: 'fa-microchip', tools: ['MCU', 'SBC', 'STM32', 'RTOS', 'C/C++', 'Rust'] },
+    { category: 'software', icon: 'fa-terminal', tools: ['Linux', 'Python', 'Git', 'CMake', 'Docker'] },
+    { category: 'control', icon: 'fa-robot', tools: ['URDF', 'ROS 1 / ROS 2'] },
+    { category: 'deployment', icon: 'fa-sliders', tools: ['CAN FD', 'RS-485'] },
+    { category: 'learning', icon: 'fa-brain', tools: ['PPO / CTS', 'MoE', 'PyTorch', 'JAX'] },
+    { category: 'simulation', icon: 'fa-cube', tools: ['MuJoCo', 'MuJoCo Warp', 'Isaac Gym', 'Isaac Sim', 'Isaac Lab', 'mjlab', 'Newton', 'Webots'] },
   ];
 
   const CONTACT_LINKS = [
@@ -431,7 +394,7 @@
       const thumbnailHtml = project.img
         ? `
         <div class="project-thumbnail-wrapper">
-          <img src="${project.img}" alt="${t('projects.imgAlt')}" class="project-thumbnail${project.imageFit === 'cover' ? ' project-thumbnail--cover' : ''}">
+          <img src="${project.img}" alt="${t(project.titleKey)}" class="project-thumbnail${project.imageFit === 'cover' ? ' project-thumbnail--cover' : ''}">
         </div>
       `
         : '';
@@ -449,6 +412,30 @@
           ${metaHtml}
         </div>
       `;
+      if (project.photos) {
+        const frame = qs('.project-thumbnail-wrapper', card);
+        const image = qs('img', frame);
+        const labels = t('projects.roborigo.photos');
+        frame.classList.add('project-gallery');
+        const controls = document.createElement('div');
+        controls.className = 'gallery-controls';
+        image.alt = labels[0];
+        project.photos.forEach((name, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.setAttribute('aria-label', labels[index]);
+          button.setAttribute('aria-pressed', String(index === 0));
+          const src = 'assets/images/roborigo-' + name + '.webp';
+          button.innerHTML = `<img src="${src}" alt="">`;
+          button.addEventListener('click', () => {
+            image.src = src;
+            image.alt = labels[index];
+            for (const option of controls.children) option.setAttribute('aria-pressed', String(option === button));
+          });
+          controls.appendChild(button);
+        });
+        frame.appendChild(controls);
+      }
       grid.appendChild(card);
     });
   }
@@ -492,6 +479,13 @@
           <p>${t(`${key}.desc`)}</p>
         </div>
       `;
+      if (key === 'timeline.event12') {
+        const heading = qs('h3', item);
+        const link = document.createElement('a');
+        link.href = 'https://github.com/OpenDogeRobotics/OpenDoge_origin';
+        link.textContent = heading.textContent;
+        heading.replaceChildren(link);
+      }
       container.appendChild(item);
     });
   }
@@ -502,13 +496,14 @@
     clear(container);
 
     TECH_STACK.forEach((group) => {
-      const itemsHtml = group.items
-        .map((s) => `<div class="skill-badge"><i class="${s.icon}"></i> ${s.name}</div>`)
+      const methods = t('skills.methods')[group.category] || [];
+      const itemsHtml = [...methods, ...group.tools]
+        .map((s) => `<div class="skill-badge">${s}</div>`)
         .join('');
 
       const col = document.createElement('div');
       col.className = 'skill-category';
-      col.innerHTML = `<h3>${t(group.category)}</h3><div class="skill-list">${itemsHtml}</div>`;
+      col.innerHTML = `<h3><i class="fas ${group.icon}" aria-hidden="true"></i>${t('skills.' + group.category)}</h3><div class="skill-list">${itemsHtml}</div>`;
       container.appendChild(col);
     });
   }

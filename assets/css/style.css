@@ -793,16 +793,21 @@ footer {
    ========================================= */
 .skills-wrapper {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 20px;
 }
 
 .skill-category h3 {
   font-size: 1.1rem;
   margin-bottom: 16px;
   color: var(--text-main);
-  border-left: 3px solid var(--primary);
-  padding-left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.skill-category h3 i {
+  color: var(--primary);
 }
 
 .skill-list {
@@ -819,9 +824,8 @@ footer {
   font-size: 0.85rem;
   line-height: 1.2;
   color: var(--text-muted);
-  display: flex;
-  align-items: center;
-  gap: 7px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   transition: transform var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
 }
 
@@ -832,13 +836,7 @@ footer {
   transform: translateY(-1px);
 }
 
-@media (max-width: 1000px) {
-  .skills-wrapper {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 700px) {
+@media (max-width: 960px) {
   .skills-wrapper {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -933,4 +931,42 @@ nav {
 /* Adjust paragraph margin in project info to accommodate tags */
 .project-info p {
   margin-bottom: 16px; 
+}
+
+.project-gallery {
+  flex-direction: column;
+  padding: 12px;
+  gap: 10px;
+}
+.project-gallery .project-thumbnail {
+  position: static;
+  flex: 1;
+  min-height: 0;
+  height: 0;
+  padding: 0;
+  border-radius: 6px;
+}
+.gallery-controls {
+  display: flex;
+  gap: 8px;
+}
+.gallery-controls button {
+  background: none;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.gallery-controls button[aria-pressed="true"] { border-color: var(--primary); }
+.gallery-controls img {
+  display: block;
+  width: 54px;
+  height: 36px;
+  object-fit: cover;
+  object-position: center 65%;
+  border-radius: 3px;
+}
+.timeline-content h3 a { color: inherit; text-decoration: underline; }
+@media (max-width: 768px) {
+  .project-gallery { height: clamp(260px, 78vw, 420px); }
 }

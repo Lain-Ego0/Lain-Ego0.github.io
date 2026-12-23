@@ -10,7 +10,7 @@
   "intro": {
     "avatarAlt": "Lain-Ego's avatar",
     "title": "Hello, I'm Lain",
-    "desc": "Robotics developer.<br>Currently interning at a humanoid robotics company.<br>Focused on MCU and Linux application development, motion control, RL deployment, and robot perception."
+    "desc": "Embodied AI engineer specializing in robot motion control<br>Motion control engineer and developer ecosystem lead at Joyin Technology<br>I work on whole-body tracking, reinforcement learning and deployment for humanoids and quadrupeds."
   },
   "projects": {
     "title": "Projects",
@@ -25,11 +25,12 @@
       "firmware": "Firmware",
       "mechanical": "Mechanical",
       "vision": "Vision",
-      "followup": "Follow-up video"
+      "followup": "Follow-up video",
+      "simulator": "Simulator source"
     },
     "item0": {
-      "title": "Qianxing Intelligence Humanoid Robots",
-      "desc": "Core motion-control contributor for multiple humanoid platforms, responsible for motion-data processing and hardware debugging. Built a frame-by-frame IK retargeting method for low-latency BVH-to-robot whole-body teleoperation, trained low-level motion and high-level decision policies in mjlab as a hierarchical dual-network controller, and created a URDF-driven self-occlusion mask pipeline to reduce robot-body interference in vision detection.",
+      "title": "QX Robot Humanoid Motion Control",
+      "desc": "I built a hierarchical controller with mimiclite. A diffusion model generates joint trajectories in real time and a low-level Mimic policy tracks them. For whole-body teleoperation, I connected a vision-based motion capture system to an IK module I developed to retarget BVH motion frame by frame. I used URDF-based masks to exclude the robot’s body from object detection.",
       "tags": ["Humanoid Robotics", "Motion Control", "Reinforcement Learning", "Motion Capture", "Robot Perception"]
     },
     "item1": {
@@ -38,8 +39,8 @@
       "tags": ["Wiki", "Knowledge Base", "Robotics", "Open Source"]
     },
     "item2": {
-      "title": "HighTorque Mini Open-Source Quadruped",
-      "desc": "Led a mini open-source quadruped project during my internship at HighTorque, establishing the development workflow and moving modules from prototype validation toward productization. Trained locomotion policies with HIMLoco, handled sim-to-real deployment and gap adaptation, reproduced DreamWaQ, walk-these-ways, and staged-reward strategies, and wrote debugging and user guides.",
+      "title": "MiniDog Open-Source Quadruped",
+      "desc": "I led MiniDog development during my HighTorque internship and trained and deployed a HIMLoco policy. We traced foot placement errors to lateral play in the linkage and improved its mounting and bearing protection. I reproduced DreamWaQ and Walk These Ways, implemented staged rewards and wrote debugging and user guides.",
       "tags": ["Robotics", "Reinforcement Learning", "Sim-to-Real", "Deployment"]
     },
     "item3": {
@@ -64,32 +65,36 @@
     },
     "item7": {
       "title": "3508 Legged-Robot Drive Test Platform",
-      "desc": "A DJI M3508-powered quadruped drive validation platform iterated by the MTI Robotics Team at Fujian University of Technology since 2022. Starting from an F427 ROBOCON chassis architecture, it evolved into a quadruped control program with RC/keyboard operation, variable PID motor parameters, stable standing, gyroscope attitude balance, LiDAR height holding, gait timing, frame compensation, backward gait, turning, and track testing for multiple ROBOCON legged-robot seasons.",
+      "desc": "A DJI M3508-powered quadruped drive validation platform under development since 2022. Starting from an F427 ROBOCON chassis architecture, it evolved into a quadruped control program with RC/keyboard operation, variable PID motor parameters, stable standing, gyroscope attitude balance, LiDAR height holding, gait timing, frame compensation, backward gait, turning, and track testing for multiple ROBOCON legged-robot seasons.",
       "tags": ["M3508", "Motor Control", "PID", "Sensor Fusion", "Legged Robot"]
     },
     "item8": {
       "title": "ROBOCON2024-PPS",
-      "desc": "MTIPPS is a planar base-axis positioning system for ROBOCON 2024 robots. Based on STM32F103C8T6, RS485 absolute encoders, and omni-wheel code disks, it reads XY displacement with millimeter-level travel recording while collecting Hi219 gyroscope attitude data. The system streams positioning and attitude information to the robot mainboard for chassis localization, path-planning, and autonomous driving tests.",
+      "desc": "A planar base-axis positioning system for ROBOCON 2024 robots. Based on STM32F103C8T6, RS485 absolute encoders, and omni-wheel code disks, it reads XY displacement with millimeter-level travel recording while collecting Hi219 gyroscope attitude data. The system streams positioning and attitude information to the robot mainboard for chassis localization, path-planning, and autonomous driving tests.",
       "tags": ["STM32F103", "Positioning", "RS485", "Absolute Encoder", "IMU"]
-    },
-    "item9": {
-      "title": "ArenaX Robotics Terrain & Policy Validation Environment",
-      "desc": "A MuJoCo procedural terrain and scene tool for robot-policy validation. Its bilingual PyQt editor generates flat, sloped, stair, noise, and mixed-obstacle terrains and exports MuJoCo XML, heightmaps, and JSON metadata. The embedded MuJoCo simulation page supports interactive testing of M20 and Go2 robots with ONNX locomotion policies, plus external terrain-library loading.",
-      "tags": ["Python", "MuJoCo", "PyQt", "ONNX", "Terrain Generation"]
     },
     "item10": {
       "title": "S-Dog Quadruped Robot",
-      "desc": "Led the 12-DOF S-Dog project and contributed to mechanical design and integration. The robot weighs about 10.25 kg and carries up to 5 kg. Using SuperMimic and PROOF, I distilled a height-map teacher into a depth-based student with a proprioceptive fallback. The MoE blind locomotion policy was trained with CTS and also handles recovery on a state-machine signal. S-Dog climbed a 20 cm step and cleared a 30 cm wall in hardware tests. Exhibited at WAIC 2026.",
+      "desc": "Led the 12-DOF S-Dog project and contributed to mechanical design and integration. The robot weighs about 10.25 kg and carries up to 5 kg. I adapted SuperMimic’s differentiable world model in mjlab, combining 10 frames of proprioception with a 162-point height map following PROOF. I distilled a height-map teacher into a depth-based student with a proprioceptive fallback. The MoE blind locomotion policy was trained with CTS and also handles recovery on a state-machine signal. I used PACE as a reference for system identification. S-Dog climbed a 20 cm step and cleared a 30 cm wall in hardware tests. Exhibited at WAIC 2026.",
       "tags": ["Legged Robot", "Reinforcement Learning", "SuperMimic", "PROOF", "Sim-to-Real", "Mechanical Design"]
     },
     "item11": {
       "title": "G-Exo Consumer 4-DOF Active Lower-Limb Exoskeleton",
       "desc": "Led development of a consumer-grade four-DOF active lower-limb exoskeleton, owning mechanical and electronics design, URDF modeling, and system architecture. Co-developed a MyoSuite + MuJoCo + PPO training pipeline where a TCN predicts hip and knee states from IMU and joint data, and the PPO policy uses these predictions and past observations to command assistive torque. Won the Alloop track at the inaugural Physical AI Hackathon and HKD 30,000.",
       "tags": ["Exoskeleton", "PPO", "MyoSuite", "TCN", "URDF"]
+    },
+    "roborigo": {
+      "title": "Roborigo Humanoid Robot",
+      "desc": "I developed a whole-body tracking policy for the 21-DOF Roborigo. I retargeted BVH motion to the robot and optimized trajectories to reduce self-collisions and ground penetration. I ported SuperMimic training from PyTorch to JAX. Both policies completed the same 40 LAFAN1 clips without early termination. Training from scratch and evaluating the JAX policy took about 30 minutes on an RTX 4090. The robot tracks 50 Hz joint references and gets back up after a fall.",
+      "photos": ["Red and white Roborigo robots on stage", "Red Roborigo raising an arm", "White Roborigo standing on stage"]
     }
   },
   "documents": {
     "title": "Articles",
+    "item3": {
+      "title": "Beyond Technology, Within Engineering (Preview)",
+      "desc": "On how engineers grow, the judgment they develop, and the abilities that technical labels often obscure."
+    },
     "item0": {
       "title": "Robotics Engineer Learning Roadmap (Preview) - Lain-Ego on Zhihu",
       "desc": "A structured learning path for robotics engineers, covering core areas such as motion control, perception, embedded systems, and SLAM, with phased study suggestions and resource indexing."
@@ -107,13 +112,13 @@
     "title": "Timeline",
     "event15": {
       "date": "2026.10 - Present",
-      "title": "Zeroth Robotics (Suzhou Lexiang)",
-      "desc": "Motion control engineer and developer community lead. I work on motion retargeting, whole-body tracking and hardware deployment for Roborigo, and maintain the open-source repositories and developer community."
+      "title": "Joyin Technology",
+      "desc": "As motion control engineer and developer ecosystem lead, I develop Roborigo policies and a MuJoCo and WebAssembly simulator for obstacle traversal and whole-body tracking in the browser. I maintain the model, training and deployment repositories, manage the GitHub organization and run our Discord, Feishu and QQ communities."
     },
     "event11": {
       "date": "2026.03 - 2026.10",
-      "title": "Internship at Qianxing Intelligence",
-      "desc": "Working as a motion-control algorithm engineer across multiple humanoid platforms, covering motion retargeting, mjlab-based hierarchical policy training, hardware debugging, and visual self-occlusion preprocessing."
+      "title": "QX Robot",
+      "desc": "As a motion control engineer on the founding team, I built a hierarchical controller for an upper-body robot and implemented real-time motion retargeting and whole-body teleoperation."
     },
     "event13": {
       "date": "2026.07 - 2026.08",
@@ -128,12 +133,12 @@
     "event10": {
       "date": "2026.03",
       "title": "Launched LocoWiki Resource Hub",
-      "desc": "Launched the LocoWiki resource hub for robot competition preparation, research learning, and development reference, bringing together competition rules, technical sharing, paper reading lists, and high-quality open-source projects in one place."
+      "desc": "I founded LocoWiki to share legged robotics competition rules, technical talks, papers and open-source projects. The community has over 1,900 members and more than 120,000 views."
     },
     "event12": {
       "date": "2025.11",
-      "title": "Launched OpenDoge Open-Source Quadruped Crowdfunding",
-      "desc": "Initiated the OpenDoge crowdfunding project as a founding developer, leading locomotion-policy training, sim-to-real deployment, and hardware adaptation."
+      "title": "OpenDoge open-source quadruped",
+      "desc": "I launched and completed the OpenDoge quadruped crowdfunding campaign and led locomotion policy training and hardware deployment."
     },
     "event1": {
       "date": "2024.05",
@@ -153,7 +158,7 @@
     "event5": {
       "date": "2024.11",
       "title": "2024 World Marine Equipment Conference",
-      "desc": "Represented Fujian University of Technology as an exhibitor, showcasing the bionic lobster robot; covered by media outlets including Xinhua News Agency."
+      "desc": "The bionic lobster robot was exhibited at the conference and featured in coverage by Xinhua News Agency."
     },
     "event6": {
       "date": "2025.07",
@@ -172,23 +177,44 @@
     },
     "event9": {
       "date": "2025.11 - 2026.03",
-      "title": "Internship at HighTorque Robotics",
-      "desc": "Worked as a motion-control algorithm intern, leading a mini open-source quadruped project and moving modules from prototype validation toward productization."
+      "title": "High Torque Technology Co., Ltd.",
+      "desc": "As a motion control intern, I led development of the open-source MiniDog quadruped and trained and deployed a HIMLoco policy on hardware."
+    },
+    "ddc": {
+      "date": "2026.12",
+      "title": "DDC D-Robotics Hackathon",
+      "desc": "Won first prize at the D-Robotics Hackathon."
+    },
+    "community": {
+      "date": "2026",
+      "title": "ROBOCON Annual Meeting",
+      "desc": "I was invited to speak about motion control for legged robots at the ROBOCON annual meeting."
     }
   },
   "skills": {
     "title": "Tech Stack",
-    "embedded": "Embedded Development",
-    "robotics": "Robotics",
-    "simulation": "Simulation & Training",
-    "software": "Toolchain",
-    "hardware": "Mechanical & Hardware Design"
+    "mechanical": "Mechanical Design",
+    "hardware": "Hardware Design",
+    "embedded": "Embedded Systems",
+    "software": "Software & Tools",
+    "control": "Robot Motion Control",
+    "deployment": "Hardware Deployment",
+    "learning": "Reinforcement Learning",
+    "simulation": "Robot Simulation",
+    "methods": {
+      "mechanical": ["Mechanical structures", "System integration"],
+      "hardware": ["Control electronics", "PCB design"],
+      "software": ["Experiment automation"],
+      "control": ["Forward & inverse kinematics", "Motion retargeting", "Trajectory optimization", "Whole-body tracking"],
+      "deployment": ["Actuator modeling", "System identification", "IMU calibration & filtering", "Motor tuning"],
+      "learning": ["Policy distillation", "Differentiable world models"]
+    }
   },
   "contact": {
     "title": "Let's Connect",
     "bilibili": "Bilibili",
     "github": "GitHub",
-    "twitter": "Twitter",
+    "twitter": "X (Twitter)",
     "zhihu": "Zhihu",
     "playground": "Online Policy Demo",
     "email": "Email"

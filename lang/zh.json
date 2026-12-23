@@ -10,7 +10,7 @@
   "intro": {
     "avatarAlt": "Lain-Ego的头像",
     "title": "你好，我是Lain",
-    "desc": "机器人开发爱好者，目前于人形机器人公司实习<br>擅长MCU与Linux应用层开发<br>持续钻研运动控制、强化学习及机器人感知技术"
+    "desc": "具身工程师（机器人控制方向）<br>在乐享科技担任运动控制算法工程师兼开发者生态负责人<br>专注人形与四足机器人的全身动作跟踪、强化学习和实机部署"
   },
   "projects": {
     "title": "项目合集",
@@ -25,11 +25,12 @@
       "firmware": "固件开源",
       "mechanical": "机械开源",
       "vision": "视觉开源",
-      "followup": "后续视频"
+      "followup": "后续视频",
+      "simulator": "仿真器源码"
     },
     "item0": {
-      "title": "迁星智能人形机器人",
-      "desc": "作为运动控制核心成员参与多款人形机器人研发，负责动作数据处理与实机调试。使用自研逐帧 IK 重定向方法完成 BVH 动作映射，实现低延迟实时全身遥操作；基于 mjlab 训练底层运动与高层决策策略，构建双网络分层控制架构；并通过 URDF 生成、映射自遮挡掩码，降低机器人本体对视觉检测的干扰。",
+      "title": "迁星智能人形机器人运动控制",
+      "desc": "基于 mimiclite 搭建半身机器人分层控制系统。高层扩散模型实时生成关节轨迹，底层 Mimic 策略负责跟踪。接入视觉动捕，用自研实时 IK 模块逐帧重定向 BVH 动作，实现全身遥操作。根据 URDF 生成机器人本体掩码，减少自身遮挡对目标检测的干扰。",
       "tags": ["Humanoid Robotics", "Motion Control", "Reinforcement Learning", "Motion Capture", "Robot Perception"]
     },
     "item1": {
@@ -38,8 +39,8 @@
       "tags": ["Wiki", "Knowledge Base", "Robotics", "Open Source"]
     },
     "item2": {
-      "title": "高擎动力小型开源四足机器人",
-      "desc": "在高擎动力实习期间主导小型开源四足机器人项目，建立开发流程并推动各模块从原型验证向产品化迭代。基于 HIMLoco 完成运动策略训练、Sim-to-Real 部署与仿真—实机差异适配，复现 DreamWaQ、walk-these-ways 及分阶段奖励策略，并编写调试手册与用户说明。",
+      "title": "MiniDog 开源四足机器人",
+      "desc": "在高擎动力实习期间主导 MiniDog 研发，制定开发流程，基于 HIMLoco 训练并部署运动策略。与结构团队定位足端偏差，改进连杆固定和轴承防护。复现 DreamWaQ 和 Walk These Ways，设计分阶段奖励，编写调试手册与用户指南。",
       "tags": ["Robotics", "Reinforcement Learning", "Sim-to-Real", "Deployment"]
     },
     "item3": {
@@ -63,33 +64,37 @@
       "tags": ["STM32F103", "Voice Control", "IMU", "LD3320", "Robotic Arm"]
     },
     "item7": {
-      "title": "3508足式机器人驱动验证平台",
-      "desc": "由福建理工大学MTI机器人队自2022年起迭代的DJI M3508四足驱动验证平台，基于F427底层架构从ROBOCON底盘改造为四足控制程序。实现遥控/键盘控制、可变PID电机参数、稳定站立、陀螺仪姿态平衡、雷达定高、步态时序、补帧、后退、转弯和赛道测试，为多届ROBOCON足式方案提供控制验证。",
+      "title": "3508 足式机器人驱动验证平台",
+      "desc": "DJI M3508 四足驱动验证平台自 2022 年起持续迭代，基于 F427 架构，将 ROBOCON 底盘控制程序改造为四足控制程序。实现遥控/键盘控制、可变PID电机参数、稳定站立、陀螺仪姿态平衡、雷达定高、步态时序、补帧、后退、转弯和赛道测试，为多届ROBOCON足式方案提供控制验证。",
       "tags": ["M3508", "Motor Control", "PID", "Sensor Fusion", "Legged Robot"]
     },
     "item8": {
       "title": "ROBOCON2024-PPS",
-      "desc": "MTIPPS平面基轴定位系统，基于STM32F103C8T6、RS485绝对值编码器与全向轮码盘读取XY位移，并接入Hi219陀螺仪采集姿态数据。系统通过串口向机器人主控实时发送定位与姿态信息，用于ROBOCON2024底盘毫米级里程记录、路径规划和自动行走验证。",
+      "desc": "平面基轴定位系统，基于STM32F103C8T6、RS485绝对值编码器与全向轮码盘读取XY位移，并接入Hi219陀螺仪采集姿态数据。系统通过串口向机器人主控实时发送定位与姿态信息，用于ROBOCON2024底盘毫米级里程记录、路径规划和自动行走验证。",
       "tags": ["STM32F103", "Positioning", "RS485", "Absolute Encoder", "IMU"]
-    },
-    "item9": {
-      "title": "ArenaX Robotics 场景与策略验证平台",
-      "desc": "面向机器人策略验证的 MuJoCo 程序化地形与场景工具。提供中英双语 PyQt 场地编辑器，可生成平地、斜坡、台阶、噪声与混合障碍等地形并导出 MuJoCo XML、高度图及 JSON；内嵌 MuJoCo 仿真页面，支持 M20、Go2 与 ONNX 运动策略的交互式测试及外部地形库加载。",
-      "tags": ["Python", "MuJoCo", "PyQt", "ONNX", "Terrain Generation"]
     },
     "item10": {
       "title": "S-Dog 四足机器人",
-      "desc": "负责 S-Dog 12 自由度四足机器人项目，参与轻量化设计与整机集成。整机约 10.25 kg，可负载 5 kg。基于 SuperMimic 和 PROOF 训练越障策略，以高程图为教师策略的输入，通过蒸馏训练仅需深度图和本体观测的学生策略。视觉异常时切换至本体感知。盲走策略结合 MoE 与 CTS，通过状态机触发自主起身。实机可登上 20 cm 台阶、翻越 30 cm 障碍墙，曾在 WAIC 2026 展出。",
+      "desc": "负责 S-Dog 12 自由度四足机器人项目，参与轻量化设计与整机集成。整机约 10.25 kg，可负载 5 kg。在 mjlab 中适配 SuperMimic 可微世界模型，按 PROOF 方案融合 10 帧本体观测与 162 点高程图。将越障教师策略蒸馏为使用深度图的学生策略。视觉异常时切换至本体感知。盲走策略结合 MoE 与 CTS，通过状态机触发自主起身。参考 PACE 辨识部分实机参数。实机可登上 20 cm 台阶、翻越 30 cm 障碍墙，曾在 WAIC 2026 展出。",
       "tags": ["Legged Robot", "Reinforcement Learning", "SuperMimic", "PROOF", "Sim-to-Real", "Mechanical Design"]
     },
     "item11": {
       "title": "G-Exo 消费级四自由度主动式下肢外骨骼",
       "desc": "主导消费级四自由度主动式下肢外骨骼研发，负责机械、电控设计、URDF 建模与整机方案制定；参与构建 MyoSuite + MuJoCo + PPO 训练框架，由 TCN 根据 IMU 和关节时序数据预测髋、膝关节状态，PPO 策略结合预测值与历史观测输出辅助力矩指令。获首届 Physical AI 黑客松 Alloop 赛道冠军及 3 万港元奖金。",
       "tags": ["Exoskeleton", "PPO", "MyoSuite", "TCN", "URDF"]
+    },
+    "roborigo": {
+      "title": "Roborigo 人形机器人",
+      "desc": "为 21 自由度人形机器人 Roborigo 开发全身动作跟踪策略。将 BVH 动作重定向到机器人，优化轨迹以减少自碰撞和地面穿透。我将 SuperMimic 训练流程从 PyTorch 迁至 JAX。两版策略在同一组 40 段 LAFAN1 动作上均未提前终止。JAX 版在 RTX 4090 上从随机初始化到完成训练与评测约需 30 分钟。实机可跟踪 50 Hz 关节参考轨迹，跌倒后自主站起。",
+      "photos": ["红白两台 Roborigo 同台展示", "红色 Roborigo 抬臂", "白色 Roborigo 站立"]
     }
   },
   "documents": {
     "title": "文章",
+    "item3": {
+      "title": "技术之外，工程之内（试读版）",
+      "desc": "关于工程师的成长、判断力，以及那些容易被技术标签掩盖的能力。"
+    },
     "item0": {
       "title": "机器人工程师学习计划（试读版） - Lain-Ego的文章 - 知乎",
       "desc": "面向机器人工程师的系统化学习路径规划，涵盖运动控制、感知、嵌入式、SLAM 等核心方向，提供分阶段的学习建议与资源索引。"
@@ -108,12 +113,12 @@
     "event15": {
       "date": "2026.10 - 至今",
       "title": "苏州乐享智能科技有限公司",
-      "desc": "担任运动控制算法工程师兼开发者生态负责人，负责 Roborigo 的动作重定向、全身动作跟踪与实机部署，维护开源仓库和开发者社区。"
+      "desc": "担任运动控制算法工程师兼开发者生态负责人。开发 Roborigo 运控策略和基于 MuJoCo 与 WebAssembly 的浏览器仿真器，支持越障和全身动作跟踪。维护模型、训练与部署仓库，管理 GitHub 组织，运营 Discord、飞书和 QQ 社区。"
     },
     "event11": {
       "date": "2026.03 - 2026.10",
-      "title": "迁星智能实习",
-      "desc": "作为运动控制算法工程师参与多款人形机器人研发，推进动作重定向、基于 mjlab 的分层运动策略训练、实机调试及视觉自遮挡预处理。"
+      "title": "迁星智能科技有限公司",
+      "desc": "作为初创团队成员担任运动控制算法工程师。搭建半身机器人分层控制系统，实现实时动作重定向和全身遥操作。"
     },
     "event13": {
       "date": "2026.07 - 2026.08",
@@ -128,12 +133,12 @@
     "event10": {
       "date": "2026.03",
       "title": "创建 LocoWiki 资料站",
-      "desc": "搭建 LocoWiki 资料站，面向机器人赛事备赛、科研学习与开发检索场景，系统整合赛事规则、技术分享、论文研读清单及优质开源项目等核心资料。"
+      "desc": "创建 LocoWiki 社区，整理足式机器人竞赛规则、技术分享、论文和开源项目。社区成员超 1900 人，累计浏览量超 12 万次。"
     },
     "event12": {
       "date": "2025.11",
-      "title": "发起 OpenDoge 开源四足众筹",
-      "desc": "作为创始开发者发起 OpenDoge 四足机器人众筹，主导项目运动策略训练、Sim-to-Real 部署与实机适配。"
+      "title": "OpenDoge 开源四足机器人",
+      "desc": "发起并完成 OpenDoge 四足机器人众筹，主导运动策略训练和实机部署。"
     },
     "event1": {
       "date": "2024.05",
@@ -153,7 +158,7 @@
     "event5": {
       "date": "2024.11",
       "title": "2024 世界航海装备大会",
-      "desc": "代表福建理工大学参展，展示仿生波士顿大龙虾机器人，获新华社等媒体报道。"
+      "desc": "展出仿生波士顿大龙虾机器人，获新华社等媒体报道。"
     },
     "event6": {
       "date": "2025.07",
@@ -172,23 +177,44 @@
     },
     "event9": {
       "date": "2025.11 - 2026.03",
-      "title": "高擎动力实习",
-      "desc": "担任运动控制算法实习生，主导小型开源四足机器人项目，并推动各模块从原型验证向产品化迭代。"
+      "title": "广州高擎动力科技有限公司",
+      "desc": "担任运动控制算法实习生，主导开源四足机器人 MiniDog 研发，完成 HIMLoco 策略训练与实机部署。"
+    },
+    "ddc": {
+      "date": "2026.12",
+      "title": "DDC 地瓜机器人黑客松",
+      "desc": "参加地瓜机器人黑客松，获一等奖。"
+    },
+    "community": {
+      "date": "2026",
+      "title": "ROBOCON 年会技术分享",
+      "desc": "受邀在 ROBOCON 年会分享足式机器人运动控制技术。"
     }
   },
   "skills": {
     "title": "技术栈",
+    "mechanical": "机械设计",
+    "hardware": "硬件设计",
     "embedded": "嵌入式开发",
-    "robotics": "机器人技术",
-    "simulation": "仿真与训练",
-    "software": "开发工具链",
-    "hardware": "结构与硬件设计"
+    "software": "软件与工具链",
+    "control": "机器人运动控制",
+    "deployment": "实机部署",
+    "learning": "强化学习",
+    "simulation": "机器人仿真",
+    "methods": {
+      "mechanical": ["结构设计", "整机集成"],
+      "hardware": ["电控设计", "电路板设计"],
+      "software": ["实验自动化"],
+      "control": ["正逆运动学", "动作重定向", "轨迹优化", "全身动作跟踪"],
+      "deployment": ["执行器建模", "系统辨识", "IMU 标定与滤波", "电机调试"],
+      "learning": ["策略蒸馏", "可微世界模型"]
+    }
   },
   "contact": {
     "title": "联系我",
     "bilibili": "哔哩哔哩",
     "github": "代码仓库",
-    "twitter": "推特",
+    "twitter": "X（Twitter）",
     "zhihu": "知乎",
     "playground": "在线策略体验",
     "email": "邮箱"
