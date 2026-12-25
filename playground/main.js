@@ -5,7 +5,7 @@ import { viewer } from "./view.js";
 
 const $ = (id) => document.getElementById(id);
 const tracks = {
-  map: "全障碍地图",
+  map: "Parkour16 全障碍地图",
   wall: "45 cm 高台",
   stairs: "四级台阶",
   step: "20 cm 矮台",
@@ -117,7 +117,7 @@ function labels() {
   $("depthPanel").hidden = !v || !$("telemetry").hidden;
   $("title").textContent = v
     ? sim.map
-      ? station + 1 + " / 9　" + stations[station].title
+      ? `${station + 1} / ${stations.length}　${stations[station].title}`
       : scenes[sim.key][visionTrack]
     : +$("slope").value
       ? "坡面推箱"
@@ -125,7 +125,7 @@ function labels() {
   $("summary").textContent = v
     ? sim.key === "php"
       ? "深度编码器 / 29 关节"
-      : "机载深度视觉 / 29 关节"
+      : "Parkour16 · 170000 步 / 29 关节"
     : "参考轨迹跟踪 / 23 关节";
   $("help").textContent = matchMedia("(pointer:coarse)").matches
     ? v
@@ -265,7 +265,7 @@ async function animate(time) {
           const t = stations[station];
           const end = auto && q[0] > (map ? t.x + t.finish : 8.25);
           const failed =
-            outside || q[2] < 0.24 || (map && auto && sim.k >= 600);
+            outside || q[2] < 0.24 || (map && auto && (sim.k >= 600 || Math.abs(q[1] - t.y) > 4));
           if (sim.vision ? failed || end : sim.k === 450) {
             if (map && auto) {
               station = (station + 1) % stations.length;
@@ -348,14 +348,14 @@ $("monitor").onclick = () => {
 $("close").onclick = () => $("monitor").click();
 stations.forEach((t, i) => {
   const b = document.createElement("button");
-  b.textContent = t.title;
+  b.textContent = t.title.replace("慢速攀爬 ", "慢攀 ").replace("快速攀爬 ", "快攀 ").replace(" cm", "");
   const tile = document.createElement("canvas");
   tile.width = 240;
   tile.height = 160;
   const ctx = tile.getContext("2d");
   ctx.scale(20, -20);
   ctx.translate(2, -4);
-  ctx.fillRect(0, -1.3, 0.12, 2.6);
+  ctx.fillRect(-t.approach, -1.3, 0.12, 2.6);
   for (const o of t.boxes) {
     ctx.save();
     ctx.translate(o.x, o.y);
@@ -365,7 +365,7 @@ stations.forEach((t, i) => {
   }
   b.append(tile);
   b.dataset.num = i + 1;
-  b.title = i + 1 + " " + t.title;
+  b.title = `${i + 1} · ${t.title} · ${t.source.split("__")[0]}`;
   b.setAttribute("aria-label", b.title);
   b.onclick = () => {
     if (!busy && sim.map) {

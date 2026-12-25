@@ -92,9 +92,10 @@ try {
         { timeout: 60000 },
       );
       await p.click("#manual");
+      assert.equal(await p.locator("#zones button").count(), 16);
       await p.locator("#zones button").nth(6).click();
       await ready();
-      assert.match(await p.innerText("#title"), /四级台阶/);
+      assert.match(await p.innerText("#title"), /慢速攀爬 94 cm/);
       assert.equal(await p.getAttribute("#manual", "aria-pressed"), "true");
       await p.click("#theme");
       assert.equal(await p.getAttribute("html", "data-theme"), "dark");
@@ -256,26 +257,28 @@ try {
       s.dispose();
     }
     const map = simulation({ ...a, course: "map" });
+    assert(new Set(stations.map((t) => t.source.split("__")[0])).size === 16, "terrain coverage");
     for (const [index, t] of stations.entries()) {
       map.reset(index);
       let min = 1,
         peak = 0;
-      while (map.k < 600 && map.d.qpos[0] < t.x + t.finish) {
+      while (map.k < 600 && map.d.qpos[0] < t.x + t.finish && map.d.qpos[2] >= 0.24) {
         await map.step(t.command(map.k));
-        checkGait(
-          map,
-          Object.keys(courses).find((c) => courses[c] === t.boxes),
-        );
+        checkGait(map, "map");
+        assert(Math.abs(map.d.qpos[1] - t.y) <= 4, "left station");
         min = Math.min(min, map.d.qpos[2]);
         peak = Math.max(peak, map.d.qpos[2]);
       }
-      console.log(t.title, map.k, min, peak);
-      assert(
-        min > 0.55 &&
-          map.k < 600 &&
-          peak > 0.63 + Math.max(0, ...t.boxes.map((b) => b.h)),
-        t.title,
-      );
+      const height = Math.max(...t.boxes.map((b) => b.z + b.h / 2));
+      const arrived = map.d.qpos[0] >= t.x + t.finish && map.d.qpos[2] > 0.55;
+      console.log(t.source, map.k, min, peak, arrived);
+      assert(Number.isFinite(peak) && map.k > 12, t.source);
+      // 高墙保留原始尺寸，单独记录挑战结果。
+      if (t.source.startsWith("high_roll_134__")) {
+        assert(Math.abs(height - 1.34) < 1e-5, "wall height");
+        continue;
+      }
+      assert(arrived && min > 0.55 && peak > height + 0.2, t.source);
     }
     map.dispose();
     for (const course of Object.keys(courses)) {

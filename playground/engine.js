@@ -1,6 +1,8 @@
+import { stations } from "./parkour16.js";
+export { stations };
 import { depthCamera } from "./vision.js";
 export const field = { x: 10, y: 8, pitch: 0.5, edge: 0.12 };
-const arena = { ...field, x: 18, y: 12 };
+const arena = { ...field, x: 24, y: 16 };
 const box = (x, y, z, w, d, h, kind = "step") => ({ x, y, z, w, d, h, kind });
 function boundary({ x, y, edge: e }) {
   const floor = box(0, 0, -0.1, 2 * x, 2 * y, 0.2, "floor");
@@ -23,110 +25,12 @@ export const courses = {
   ].map((b) => ({ ...b, h: b.h * 0.65, z: b.z * 0.65 })),
   wall: [box(3.35, 0, 0.225, 1.2, 2.8, 0.45)],
 };
-// PHP5 training geometry in local coordinates, with source file and variant.
-const php5 = {
-  // low_step__forward_walk1.2s_step0s.npz [4]
-  low_step: [
-    {
-      x: 1.7971911430358887,
-      y: -0.010240700095891953,
-      z: 0.17617365717887878,
-      w: 0.8775826096534729,
-      d: 0.7470588088035583,
-      h: 0.35234731435775757,
-      yaw: 1.5726134462419676,
-      kind: "step",
-    },
-  ],
-  // high_step__run_forward_0.6s_step0s.npz [4]
-  high_step: [
-    {
-      x: 3.1867096424102783,
-      y: 0.12198279798030853,
-      z: 0.17617365717887878,
-      w: 1.0353645086288452,
-      d: 0.7470588088035583,
-      h: 0.35234731435775757,
-      yaw: -4.534958680057312,
-      kind: "step",
-    },
-  ],
-  // low_climb_76__forward_walk0.6s_step0.7s.npz [6]
-  low_climb_76: [
-    {
-      x: 1.941475749015808,
-      y: -0.008453295566141605,
-      z: 0.381910115480423,
-      w: 1.2305501699447632,
-      d: 0.7164165377616882,
-      h: 0.763820230960846,
-      yaw: 4.73124331444861,
-      kind: "step",
-    },
-    {
-      x: 2.247246265411377,
-      y: 0.19769813120365143,
-      z: 0.381910115480423,
-      w: 1.4447921514511108,
-      d: 0.7164165377616882,
-      h: 0.763820230960846,
-      yaw: -4.579159619279469,
-      kind: "step",
-    },
-  ],
-  // high_climb_76__run_forward_0.6s_step0s.npz [0]
-  high_climb_76: [
-    {
-      x: 3.253603458404541,
-      y: 0.18329836428165436,
-      z: 0.381910115480423,
-      w: 1.1870553493499756,
-      d: 0.42984992265701294,
-      h: 0.763820230960846,
-      yaw: -4.678984448213634,
-      kind: "step",
-    },
-    {
-      x: 3.471994638442993,
-      y: 0.32117241621017456,
-      z: 0.381910115480423,
-      w: 1.2550994157791138,
-      d: 0.7164165377616882,
-      h: 0.763820230960846,
-      yaw: -1.6539819432355065,
-      kind: "step",
-    },
-  ],
-};
-// Control steps at 50 Hz. Give the first support leg time to load before running.
+// 以 50 Hz 发送指令，先步行再转入跑步。
+const walkSteps = { stairs: 55, step: 25, blocks: 25, wall: 16, flat: Infinity };
 export function demoCommand(key, course, k) {
-  if (key === "php") return k < 25 ? 1 : 6;
-  if (course === "stairs" && k < 20) return 1;
-  if (course === "blocks" && k < 12) return 1;
-  return ["wall", "flat"].includes(course) ? 1 : 6;
+  const walk = key === "php" ? 25 : walkSteps[course];
+  return k < walk ? 1 : 6;
 }
-export const stations = [
-  ["步行上台", php5.low_step, 1],
-  ["跑步上台", php5.high_step, 6],
-  ["走跑攀爬", php5.low_climb_76, 1],
-  ["跑步攀爬", php5.high_climb_76, 6],
-  ["平地移动", courses.flat, 1],
-  ["45 cm 高台", courses.wall, 1],
-  ["四级台阶", courses.stairs, 6],
-  ["连续障碍", courses.blocks, 6],
-  ["20 cm 矮台", courses.step, 6],
-].map(([title, boxes, cmd], i) => ({
-  title,
-  boxes,
-  x: -16 + 12 * (i % 3),
-  y: 8 - 8 * Math.floor(i / 3),
-  finish: boxes === courses.blocks ? 8.25 : 7.4,
-  command: (k) => {
-    if (boxes === courses.stairs) return demoCommand("vision", "stairs", k);
-    if (boxes === courses.blocks) return demoCommand("vision", "blocks", k);
-    return boxes === php5.low_climb_76 && k >= 50 ? 6 : cmd;
-  },
-}));
 const mapBoxes = stations.flatMap(({ x, y, boxes }) =>
   boxes.map((b) => ({ ...b, x: x + b.x, y: y + b.y })),
 );
@@ -222,7 +126,10 @@ export function simulation({
   function reset(index = 0) {
     mj.mj_resetData(m, d);
     if (vision) {
-      if (map) d.qpos.set([stations[index].x, stations[index].y]);
+      if (map) {
+        const { x, y, approach } = stations[index];
+        d.qpos.set([x - approach, y]);
+      }
       depth = null;
       d.qpos.set(meta.default_joint_pos, 7);
       d.qpos[2] = 0.757; // G1 soles just above the flat start pad.

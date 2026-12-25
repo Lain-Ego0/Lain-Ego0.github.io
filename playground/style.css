@@ -426,7 +426,7 @@ progress {
   position: fixed;
   top: calc(var(--top) + 128px);
   left: 2vw;
-  width: 254px;
+  width: 286px;
   padding: 10px;
   font-size: 12px;
 }
@@ -441,7 +441,7 @@ progress {
 #zones {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 3px;
 }
 #zones button {
@@ -451,7 +451,7 @@ progress {
   align-items: end;
   padding: 0 0 1px;
   font-size: 12px;
-  height: 49px;
+  height: 44px;
   border-radius: 4px;
 }
 #zones canvas {

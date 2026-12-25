@@ -82,20 +82,20 @@ export function viewer(T, mount) {
         ctx.textAlign = "center";
         if (state.map) {
           ctx.fillStyle = primary;
-          for (const sign of [-1, 1]) {
-            ctx.fillRect(sign * 6 * s - 2, -h / 2, 4, h);
-            ctx.fillRect(-w / 2, sign * 4 * s - 2, w, 4);
+          for (const sign of [-1, 0, 1]) {
+            ctx.fillRect(sign * 12 * s - 2, -h / 2, 4, h);
+            ctx.fillRect(-w / 2, sign * 8 * s - 2, w, 4);
           }
-          stations.forEach(({ x, y, finish }, i) => {
+          stations.forEach(({ x, y, finish, approach }, i) => {
             ctx.save();
-            ctx.translate(x * s, -y * s);
+            ctx.translate((x - approach) * s, -y * s);
             ctx.font = "bold 48px monospace";
-            ctx.fillText("0" + (i + 1) + " →", 0, 2 * s);
-            ctx.fillRect(-2, -135, 4, 270);
+            ctx.fillText(String(i + 1).padStart(2, "0") + " →", 0, 2 * s);
+            ctx.fillRect(-2, -1.35 * s, 4, 2.7 * s);
             for (let j = -3; j < 3; j += 0.2)
-              ctx.fillRect(finish * s - 2, j * s, 4, 10);
+              ctx.fillRect((finish + approach) * s - 2, j * s, 4, 10);
             ctx.font = "bold 16px monospace";
-            for (let j = 1; j <= 7; j++) ctx.fillText(j + " m", j * s, 2 * s);
+            for (let j = 1; j < finish + approach; j++) ctx.fillText(j + " m", j * s, 2 * s);
             ctx.restore();
           });
           return;
@@ -107,7 +107,7 @@ export function viewer(T, mount) {
           ctx.fillRect(i * s - 1, 2 * s, 2, 9);
         }
         ctx.fillStyle = primary;
-        ctx.fillRect(-2, -135, 4, 270);
+        ctx.fillRect(-2, -1.35 * s, 4, 2.7 * s);
         if (!state.vision) {
           const target = state.goalX * s;
           ctx.strokeStyle = primary;
@@ -116,7 +116,7 @@ export function viewer(T, mount) {
           ctx.strokeRect(target - 45, -45, 90, 90);
           ctx.fillText("GOAL", target, 76);
         }
-      }),
+      }, state.map ? 80 : 100),
     );
   }
 

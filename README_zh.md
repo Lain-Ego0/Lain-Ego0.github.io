@@ -285,7 +285,7 @@ nginx -s reload
 
 - 在浏览器中使用 MuJoCo WASM 和 ONNX Runtime 运行本地训练的 Unitree G1 策略；
 - 体验 PushMimic 混合重置策略，调整箱重和坡度；
-- SuperVisualMimic 支持九区自动巡回、键盘或摇杆手动探索，另有五个独立场景；
+- SuperVisualMimic Parkour16 支持 16 区自动巡回、键盘或摇杆手动探索，另有五个独立场景。
 - 体验 PHP Parkour 跑台阶、连续障碍和平地；
 - 进入页面或切换策略、场景后自动运行，支持暂停、重置和关节动作监测。
 

@@ -285,7 +285,7 @@ Because the page uses relative asset paths, the template can also be deployed in
 
 - Run locally trained Unitree G1 policies with MuJoCo WASM and ONNX Runtime Web.
 - Run the mixed-reset PushMimic policy across different payloads and inclines.
-- Tour nine SuperVisualMimic zones automatically or steer with the keyboard or joystick. Five standalone scenes are also available.
+- Tour 16 SuperVisualMimic Parkour16 zones automatically or steer with the keyboard or joystick. Five standalone scenes are also available.
 - Run PHP Parkour on stairs, blocks or flat ground.
 - Start automatically on load and after switching policies or scenes. Pause, reset and inspect joint actions.
 
