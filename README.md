@@ -13,10 +13,6 @@ No backend and no build step are required. Download it, replace the copy and ima
 
 ![Homepage template preview](assets/images/screenshot-home.png)
 
-### LainLab
-
-![LainLab policy demo preview](assets/images/screenshot-playground.png)
-
 ## Table of Contents
 
 - [Preview](#preview)
@@ -27,7 +23,6 @@ No backend and no build step are required. Download it, replace the copy and ima
 - [Core Features and Files](#core-features-and-files)
 - [Customization Guide](#customization-guide)
 - [Deployment](#deployment)
-- [LainLab](#lainlab)
 - [Checklist](#checklist)
 - [FAQ](#faq)
 
@@ -291,16 +286,12 @@ Because the page uses relative asset paths, the template can also be deployed in
 - Run locally trained Unitree G1 policies with MuJoCo WASM and ONNX Runtime Web.
 - Run the mixed-reset PushMimic policy across different payloads and inclines.
 - Tour nine SuperVisualMimic zones automatically or steer with the keyboard or joystick. Five standalone scenes are also available.
-- Run [PHP Parkour](playground/?policy=php) on stairs, blocks or flat ground.
+- Run PHP Parkour on stairs, blocks or flat ground.
 - Start automatically on load and after switching policies or scenes. Pause, reset and inspect joint actions.
-
-[Model provenance and validation](playground/README.md)
 
 Usage:
 
 - Deploy the entire `playground/` directory to a static server;
-- Keep the `playground/` link in `CONTACT_LINKS` in `assets/js/main.js`;
-- If the page is not needed, delete the `playground/` directory and remove the corresponding item from `CONTACT_LINKS` and the `contact.playground` copy from both language packs.
 
 > LainLab uses editable ES modules. Serve the repository root so the shared theme at `assets/css/theme.css` loads.
 

@@ -13,10 +13,6 @@
 
 ![个人主页模板截图](assets/images/screenshot-home.png)
 
-### LainLab
-
-![LainLab 策略试玩页截图](assets/images/screenshot-playground.png)
-
 ## 目录
 
 - [预览](#预览)
@@ -27,7 +23,6 @@
 - [核心功能与实现位置](#核心功能与实现位置)
 - [自定义指南](#自定义指南)
 - [部署上线](#部署上线)
-- [LainLab 子页面](#lainlab-子页面)
 - [配置清单](#配置清单)
 - [常见问题](#常见问题)
 
@@ -291,16 +286,12 @@ nginx -s reload
 - 在浏览器中使用 MuJoCo WASM 和 ONNX Runtime 运行本地训练的 Unitree G1 策略；
 - 体验 PushMimic 混合重置策略，调整箱重和坡度；
 - SuperVisualMimic 支持九区自动巡回、键盘或摇杆手动探索，另有五个独立场景；
-- 体验 [PHP Parkour](playground/?policy=php) 跑台阶、连续障碍和平地；
+- 体验 PHP Parkour 跑台阶、连续障碍和平地；
 - 进入页面或切换策略、场景后自动运行，支持暂停、重置和关节动作监测。
-
-[策略来源、场地参数与验证方法](playground/README.md)
 
 使用方式：
 
 - 将 `playground/` 一起部署到静态服务器；
-- 保持 `assets/js/main.js` 中 `CONTACT_LINKS` 里的 `playground/` 链接；
-- 如果不需要该页面，删除 `playground/` 目录，并移除 `CONTACT_LINKS` 中对应项及语言包中的 `contact.playground` 文案。
 
 > LainLab 使用可直接修改的 ES 模块。请从仓库根目录启动服务器，以便加载共享的 `assets/css/theme.css`。
 
